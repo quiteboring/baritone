@@ -859,7 +859,7 @@ public final class Settings {
     /**
      * Echo commands to chat when they are run
      */
-    public final Setting<Boolean> echoCommands = new Setting<>(true);
+    public final Setting<Boolean> echoCommands = new Setting<>(false);
 
     /**
      * Censor coordinates in goals and block positions
@@ -1278,7 +1278,7 @@ public final class Settings {
     public final Setting<Consumer<Component>> logger = new Setting<>((msg) -> {
         try {
             final GuiMessageTag tag = useMessageTag.value ? Helper.MESSAGE_TAG : null;
-            final ChatComponent chat = Minecraft.getInstance().gui.getChat();
+            final ChatComponent chat = Minecraft.getInstance().gui.hud.getChat();
             if (tag != null) {
                 chat.addPlayerMessage(msg, new MessageSignature(new byte[MessageSignature.BYTES]), tag);
             } else {
